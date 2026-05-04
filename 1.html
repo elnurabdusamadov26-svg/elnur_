@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>UC Premium Shop</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #020617, #0f172a);
+    color: white;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 40px;
+    background: rgba(0,0,0,0.6);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 50px;
+}
+
+.hero h1 {
+    font-size: 42px;
+}
+
+/* FORM */
+.form-box {
+    background: #1e293b;
+    padding: 25px;
+    width: 320px;
+    margin: auto;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(56,189,248,0.4);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(90deg, #22c55e, #4ade80);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* PACKAGES */
+.packages {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 12px;
+    width: 200px;
+    text-align: center;
+}
+
+.price {
+    color: #22c55e;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🎮 ELNUR UC SHOP</div>
+</header>
+
+<div class="hero">
+    <h1>🔥 PUBG UC TOP UP</h1>
+    <p>Tez va ishonchli xizmat</p>
+</div>
+
+<div class="form-box">
+    <input type="text" id="pubgId" placeholder="PUBG ID kiriting">
+    <input type="text" id="phone" placeholder="Telefon (+998...)">
+
+    <select id="uc">
+        <option>60 UC</option>
+        <option>325 UC</option>
+        <option>660 UC</option>
+    </select>
+
+    <button onclick="sendOrder()">Buyurtma berish</button>
+</div>
+
+<div class="packages">
+    <div class="card">
+        <h3>60 UC</h3>
+        <p class="price">12,000 so'm</p>
+    </div>
+
+    <div class="card">
+        <h3>325 UC</h3>
+        <p class="price">58,000 so'm</p>
+    </div>
+
+    <div class="card">
+        <h3>660 UC</h3>
+        <p class="price">112,000 so'm</p>
+    </div>
+</div>
+
+<footer>
+    💳 karta raqam:9860036670069149
+</footer>
+<footer>
+    📞 Telegram: @elnurucbot
+</footer>
+
+<script>
+function sendOrder() {
+    let id = document.getElementById("pubgId").value;
+    let phone = document.getElementById("phone").value;
+    let uc = document.getElementById("uc").value;
+
+    let text = "🔥 Yangi buyurtma:%0A" +
+               "🎮 ID: " + id + "%0A" +
+               "📱 Tel: " + phone + "%0A" +
+               "💰 UC: " + uc;
+
+    // ❗ SHU YERNI O'ZGARTIRASIZ
+    let token = "8618694600:AAGOBLJRMnvX4GNN0FG-UhchGhaBMjvqYvA";
+    let chat_id = "8186274718";
+
+    let url = `https://api.telegram.org/bot${token}/sendMessage?chat_id=${chat_id}&text=${text}`;
+
+    fetch(url);
+
+    alert("Buyurtma yuborildi!");
+}
+</script>
+
+</body>
+</html>
